@@ -1,0 +1,30 @@
+/* Card-based layout building block, used on the homepage and Activiteiten/Staf archives. */
+.pgl-card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: var(--wp--preset--spacing--40);
+}
+
+.pgl-card {
+	background: var(--wp--preset--color--white);
+	border-radius: 0.75rem;
+	padding: var(--wp--preset--spacing--40);
+	text-decoration: none;
+	color: var(--wp--preset--color--ink);
+	display: block;
+	min-height: 44px;
+}
+
+/* Hover is a visual cue only — never required to discover or trigger the card
+   (no functionality is hover-gated; TV remotes and touchscreens have no hover state). */
+.pgl-card:hover,
+.pgl-card:focus-visible {
+	outline: 3px solid var(--wp--preset--color--amber);
+	outline-offset: 2px;
+}
+
+.pgl-meta-role,
+.pgl-meta-rol {
+	color: var(--wp--preset--color--warm-gray);
+	font-size: var(--wp--preset--font-size--small);
+}
