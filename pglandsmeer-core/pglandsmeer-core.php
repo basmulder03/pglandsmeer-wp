@@ -20,9 +20,11 @@ define( 'PGL_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PGL_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once PGL_CORE_PATH . 'includes/class-post-types.php';
+require_once PGL_CORE_PATH . 'includes/class-taxonomies.php';
 
 function pgl_core_init() {
 	Pgl_Post_Types::init();
+	Pgl_Taxonomies::init();
 }
 add_action( 'plugins_loaded', 'pgl_core_init' );
 
