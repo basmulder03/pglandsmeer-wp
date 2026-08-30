@@ -23,11 +23,13 @@ require_once PGL_CORE_PATH . 'includes/class-post-types.php';
 require_once PGL_CORE_PATH . 'includes/class-taxonomies.php';
 require_once PGL_CORE_PATH . 'includes/class-acf-fields.php';
 require_once PGL_CORE_PATH . 'includes/class-activiteiten-recurrence.php';
+require_once PGL_CORE_PATH . 'includes/class-cpt-meta.php';
 
 function pgl_core_init() {
 	Pgl_Post_Types::init();
 	Pgl_Taxonomies::init();
 	Pgl_ACF_Fields::init();
+	Pgl_CPT_Meta::init();
 }
 add_action( 'plugins_loaded', 'pgl_core_init' );
 
