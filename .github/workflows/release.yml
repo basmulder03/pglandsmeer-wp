@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read plugin version
+        id: plugin
+        run: |
+          version=$(grep -m1 '^ \* Version:' pglandsmeer-core/pglandsmeer-core.php | sed -E 's/.*Version:\s*//')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Read theme version
+        id: theme
+        run: |
+          version=$(grep -m1 '^Version:' pglandsmeer/style.css | sed -E 's/Version:\s*//')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Zip plugin
+        run: zip -r "pglandsmeer-core-${{ steps.plugin.outputs.version }}.zip" pglandsmeer-core -x "*.DS_Store"
+
+      - name: Zip theme
+        run: zip -r "pglandsmeer-theme-${{ steps.theme.outputs.version }}.zip" pglandsmeer -x "*.DS_Store"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pglandsmeer-core-${{ steps.plugin.outputs.version }}.zip
+            pglandsmeer-theme-${{ steps.theme.outputs.version }}.zip
+          generate_release_notes: true
