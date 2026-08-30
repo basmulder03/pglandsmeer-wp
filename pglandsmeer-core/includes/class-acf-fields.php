@@ -144,5 +144,98 @@ class Pgl_ACF_Fields {
 				'show_in_rest' => 1,
 			)
 		);
+
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_pgl_anbi_gegevens',
+				'title'    => 'ANBI gegevens',
+				'fields'   => array(
+					array(
+						'key'      => 'field_pgl_anbi_type',
+						'label'    => 'Type',
+						'name'     => 'anbi_type',
+						'type'     => 'select',
+						'choices'  => array(
+							'kerk'     => 'Protestantse Gemeente Landsmeer',
+							'diaconie' => 'Diaconie',
+						),
+						'required' => 1,
+					),
+					array(
+						'key'   => 'field_pgl_rsin',
+						'label' => 'RSIN',
+						'name'  => 'rsin',
+						'type'  => 'text',
+					),
+					array(
+						'key'   => 'field_pgl_kvk',
+						'label' => 'KvK-nummer',
+						'name'  => 'kvk',
+						'type'  => 'text',
+					),
+					array(
+						'key'   => 'field_pgl_beleidsplan',
+						'label' => 'Beleidsplan (link)',
+						'name'  => 'beleidsplan',
+						'type'  => 'link',
+					),
+					array(
+						'key'          => 'field_pgl_financieel_jaarverslag',
+						'label'        => 'Financieel jaarverslag (PDF)',
+						'name'         => 'financieel_jaarverslag',
+						'type'         => 'file',
+						'return_format' => 'array',
+						'mime_types'   => 'pdf',
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'post_type',
+							'operator' => '==',
+							'value'    => 'pgl_anbi_gegevens',
+						),
+					),
+				),
+				'show_in_rest' => 1,
+			)
+		);
+
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_pgl_bestuurslid',
+				'title'    => 'Bestuurslid details',
+				'fields'   => array(
+					array(
+						'key'   => 'field_pgl_bestuur_rol',
+						'label' => 'Rol',
+						'name'  => 'rol',
+						'type'  => 'text',
+						'instructions' => 'Bijv. Voorzitter, Scriba, Ouderling-kerkrentmeester.',
+					),
+					array(
+						'key'      => 'field_pgl_bestuur_type',
+						'label'    => 'Onderdeel',
+						'name'     => 'type',
+						'type'     => 'select',
+						'choices'  => array(
+							'kerkenraad' => 'Kerkenraad',
+							'diaconie'   => 'Diaconie',
+						),
+						'required' => 1,
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'post_type',
+							'operator' => '==',
+							'value'    => 'pgl_bestuurslid',
+						),
+					),
+				),
+				'show_in_rest' => 1,
+			)
+		);
 	}
 }
