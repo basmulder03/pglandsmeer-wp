@@ -107,5 +107,42 @@ class Pgl_ACF_Fields {
 				'show_in_rest' => 1,
 			)
 		);
+
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_pgl_staf',
+				'title'    => 'Contactpersoon details',
+				'fields'   => array(
+					array(
+						'key'   => 'field_pgl_rol',
+						'label' => 'Rol / functie',
+						'name'  => 'rol',
+						'type'  => 'text',
+					),
+					array(
+						'key'   => 'field_pgl_email',
+						'label' => 'E-mailadres',
+						'name'  => 'email',
+						'type'  => 'email',
+					),
+					array(
+						'key'   => 'field_pgl_telefoon',
+						'label' => 'Telefoonnummer',
+						'name'  => 'telefoon',
+						'type'  => 'text',
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'post_type',
+							'operator' => '==',
+							'value'    => 'pgl_staf',
+						),
+					),
+				),
+				'show_in_rest' => 1,
+			)
+		);
 	}
 }
