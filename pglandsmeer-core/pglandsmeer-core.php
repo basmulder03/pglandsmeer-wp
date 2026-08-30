@@ -22,6 +22,7 @@ define( 'PGL_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once PGL_CORE_PATH . 'includes/class-post-types.php';
 require_once PGL_CORE_PATH . 'includes/class-taxonomies.php';
 require_once PGL_CORE_PATH . 'includes/class-acf-fields.php';
+require_once PGL_CORE_PATH . 'includes/class-activiteiten-recurrence.php';
 
 function pgl_core_init() {
 	Pgl_Post_Types::init();
