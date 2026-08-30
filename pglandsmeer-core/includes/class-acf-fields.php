@@ -65,5 +65,47 @@ class Pgl_ACF_Fields {
 				'show_in_rest' => 1,
 			)
 		);
+
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_pgl_document',
+				'title'    => 'Document details',
+				'fields'   => array(
+					array(
+						'key'          => 'field_pgl_bestand',
+						'label'        => 'Bestand (PDF)',
+						'name'         => 'bestand',
+						'type'         => 'file',
+						'return_format' => 'array',
+						'mime_types'   => 'pdf',
+						'required'     => 1,
+					),
+					array(
+						'key'          => 'field_pgl_jaar',
+						'label'        => 'Jaar',
+						'name'         => 'jaar',
+						'type'         => 'number',
+						'instructions' => 'Voor Wegwijzer-edities: het jaartal van deze editie (bijv. 2025).',
+					),
+					array(
+						'key'          => 'field_pgl_editienummer',
+						'label'        => 'Editienummer',
+						'name'         => 'editienummer',
+						'type'         => 'number',
+						'instructions' => 'Voor Wegwijzer-edities: het volgnummer binnen het jaar (bijv. 3). Bestandsnaam-conventie: wegwijzer_<jaar><editienummer>.pdf',
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'post_type',
+							'operator' => '==',
+							'value'    => 'pgl_document',
+						),
+					),
+				),
+				'show_in_rest' => 1,
+			)
+		);
 	}
 }
