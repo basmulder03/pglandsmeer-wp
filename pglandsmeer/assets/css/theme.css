@@ -28,3 +28,15 @@
 	color: var(--wp--preset--color--warm-gray);
 	font-size: var(--wp--preset--font-size--small);
 }
+
+/* Core Navigation block's mobile menu open/close icons default to a 24x24px
+   hit area — below the 44x44px touch-target minimum. Widen the clickable
+   area without resizing the icon itself. */
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	min-width: 44px;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
