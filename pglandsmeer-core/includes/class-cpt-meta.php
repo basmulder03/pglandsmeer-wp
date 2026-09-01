@@ -15,6 +15,20 @@ class Pgl_CPT_Meta {
 		add_shortcode( 'pglandsmeer_anbi_gegevens', array( __CLASS__, 'render_anbi_gegevens' ) );
 		add_shortcode( 'pglandsmeer_bestuur_lijst', array( __CLASS__, 'render_bestuur_lijst' ) );
 		add_filter( 'render_block_core/shortcode', array( __CLASS__, 'fix_shortcode_block_autop' ), 10, 2 );
+		add_filter( 'query_loop_block_query_vars', array( __CLASS__, 'fix_activiteit_query_meta_key' ), 10, 2 );
+
+		// Trap for a future template author: the shortcode forms above (e.g.
+		// [pglandsmeer_activiteit_datum]) render correctly inside a Query Loop when
+		// used in *post content* (the Actueel page), because do_blocks() runs first
+		// there and this plugin's fix_shortcode_block_autop filter expands the
+		// shortcode fresh on each post-template iteration. The exact same shortcode
+		// placed inside a block-theme *template file* (e.g. archive-pgl_activiteit.html)
+		// breaks — get_the_block_template_html() runs do_shortcode() on the raw
+		// template string once, before do_blocks() ever repeats the Query Loop, so
+		// every card would render the same (first-post) output. That's why the archive
+		// templates use the pglandsmeer/activiteit-datum and pglandsmeer/staf-meta
+		// dynamic blocks instead — do not "simplify" a template file back to the
+		// shortcode form.
 
 		// Genuine dynamic blocks (server-only glue, never inserted via the editor UI —
 		// referenced directly from archive template markup) for the two archive Query
@@ -25,6 +39,24 @@ class Pgl_CPT_Meta {
 		// raw template string once, before the Query Loop ever repeats its card markup.
 		register_block_type( 'pglandsmeer/activiteit-datum', array( 'render_callback' => array( __CLASS__, 'render_activiteit_datum' ) ) );
 		register_block_type( 'pglandsmeer/staf-meta', array( 'render_callback' => array( __CLASS__, 'render_staf_meta' ) ) );
+	}
+
+	/**
+	 * `metaKey` is not a real Query block attribute — core's
+	 * build_query_vars_from_query_block() only reads `orderBy`/`order`, never `metaKey`,
+	 * so a block author's {"orderBy":"meta_value","metaKey":"datum_tijd"} produces a
+	 * WP_Query with orderby => 'meta_value' but no meta_key, which WordPress silently
+	 * ignores (falling back to post_date order). Fix it centrally here, for every
+	 * pgl_activiteit Query Loop (archive template and the Actueel page's embedded
+	 * Query block alike), instead of relying on a `metaKey` attribute that core never
+	 * reads.
+	 */
+	public static function fix_activiteit_query_meta_key( $query, $block ) {
+		if ( isset( $query['post_type'] ) && 'pgl_activiteit' === $query['post_type'] ) {
+			$query['meta_key'] = 'datum_tijd';
+		}
+
+		return $query;
 	}
 
 	/**
@@ -83,8 +115,14 @@ class Pgl_CPT_Meta {
 			return '';
 		}
 
-		$stored = new DateTimeImmutable( $datum_tijd );
-		$next   = Pgl_Activiteiten_Recurrence::next_occurrence( $stored, (string) $herhaling, new DateTimeImmutable( 'now' ) );
+		// WordPress forces PHP's default timezone to UTC internally, so without an
+		// explicit timezone here the ACF-stored local wall-clock string would be
+		// misinterpreted as UTC before wp_date() converts it to the site's configured
+		// timezone for display — correct only by accident while the site has no
+		// timezone set. Passing wp_timezone() keeps the stored wall-clock time (and any
+		// "+N weeks" recurrence math) anchored to the site's actual timezone and DST-safe.
+		$stored = new DateTimeImmutable( $datum_tijd, wp_timezone() );
+		$next   = Pgl_Activiteiten_Recurrence::next_occurrence( $stored, (string) $herhaling, new DateTimeImmutable( 'now', wp_timezone() ) );
 
 		$html = '<p class="pgl-meta-datum">' . esc_html( wp_date( 'l j F Y, H:i', $next->getTimestamp() ) ) . '</p>';
 		if ( $locatie ) {
