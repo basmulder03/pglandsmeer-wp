@@ -15,6 +15,16 @@ class Pgl_CPT_Meta {
 		add_shortcode( 'pglandsmeer_anbi_gegevens', array( __CLASS__, 'render_anbi_gegevens' ) );
 		add_shortcode( 'pglandsmeer_bestuur_lijst', array( __CLASS__, 'render_bestuur_lijst' ) );
 		add_filter( 'render_block_core/shortcode', array( __CLASS__, 'fix_shortcode_block_autop' ), 10, 2 );
+
+		// Genuine dynamic blocks (server-only glue, never inserted via the editor UI —
+		// referenced directly from archive template markup) for the two archive Query
+		// Loops. Unlike the shortcode forms above (still needed for the single templates),
+		// these render via their render_callback during do_blocks()'s per-post Post
+		// Template iteration, with correct per-post context — a literal [shortcode]
+		// string can't, because get_the_block_template_html() expands shortcodes in the
+		// raw template string once, before the Query Loop ever repeats its card markup.
+		register_block_type( 'pglandsmeer/activiteit-datum', array( 'render_callback' => array( __CLASS__, 'render_activiteit_datum' ) ) );
+		register_block_type( 'pglandsmeer/staf-meta', array( 'render_callback' => array( __CLASS__, 'render_staf_meta' ) ) );
 	}
 
 	/**
