@@ -1,0 +1,26 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"padding":{"top":"60","bottom":"60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+	<!-- wp:heading {"level":1,"fontSize":"x-large"} -->
+	<h1 class="wp-block-heading has-x-large-font-size">Activiteiten</h1>
+	<!-- /wp:heading -->
+
+	<!-- wp:query {"query":{"perPage":20,"postType":"pgl_activiteit","orderBy":"meta_value","metaKey":"datum_tijd","order":"asc"}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template -->
+			<!-- wp:group {"style":{"spacing":{"padding":{"bottom":"30"}}},"layout":{"type":"constrained"}} -->
+			<div class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--30)">
+				<!-- wp:post-title {"isLink":true,"level":2} /-->
+				<!-- wp:shortcode -->
+				[pglandsmeer_activiteit_datum]
+				<!-- /wp:shortcode -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
