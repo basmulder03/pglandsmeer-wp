@@ -30,7 +30,10 @@ class Pgl_CPT_Meta {
 	}
 
 	public static function render_staf_meta() {
-		if ( ! is_singular( 'pgl_staf' ) ) {
+		// Deliberately not is_singular() — this shortcode is also used inside the
+		// Staf archive's Query Loop (Task 13), where the current post is a pgl_staf
+		// but the main query isn't singular.
+		if ( 'pgl_staf' !== get_post_type() ) {
 			return '';
 		}
 
